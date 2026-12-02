@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Prithvi 🥚🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bg: #080a12;
+      --card: rgba(18, 22, 38, 0.82);
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #f6c453;
+      --orange: #fb923c;
+      --pink: #fb7185;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Soft Luxury Background Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(246, 196, 83, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(251, 113, 133, 0.12), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 55%);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Minimal Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 54px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(8, 10, 18, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 50;
+    }
+
+    .brand {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+    .brand span { color: var(--gold); }
+
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 20px; height: 4px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    .dot.done { background: var(--green); }
+    .dot.active { width: 32px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Stage Layout (Never clips on mobile) */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      padding: 74px 16px 34px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      width: min(470px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.12);
+      border: 1px solid rgba(246, 196, 83, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-size: clamp(1.45rem, 5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f6c453, #f97316);
+      color: #0b0d14;
+      box-shadow: 0 10px 28px rgba(246, 196, 83, 0.35);
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+    }
+
+    /* ================= STAGE 1: DOWNLOAD -> MURGI & ANDA ================= */
+    .dl-bar-wrap {
+      width: 100%;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 18px 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dl-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f6c453);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .dl-fill.err {
+      background: linear-gradient(90deg, #ef4444, #fb7185);
+    }
+    .dl-status {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cyan);
+      min-height: 24px;
+      margin-bottom: 18px;
+    }
+
+    /* Animated Farm / Nest Scene */
+    .hatch-arena {
+      position: relative;
+      width: 100%;
+      height: 265px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 62%, rgba(246, 196, 83, 0.16), rgba(9, 12, 22, 0.92) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin: 8px 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Cozy Nest */
+    .nest-svg {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 195px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Cute Animated Murgi (Hen) */
+    .hen-wrap {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 168px;
+      z-index: 6;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+    .hen-wrap.laying {
+      animation: henShake 0.45s ease-in-out 2;
+    }
+    .hen-wrap.walk-away {
+      transform: translateX(240px) rotate(8deg);
+      opacity: 0;
+    }
+    @keyframes henShake {
+      0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+      35% { transform: translateX(-50%) translateY(-14px) scale(1.06, 0.94); }
+      70% { transform: translateX(-50%) translateY(6px) scale(1.1, 0.88); }
+    }
+
+    .cluck-bubble {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      background: #fff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 14px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.25s ease;
+      z-index: 10;
+    }
+    .cluck-bubble.show { opacity: 1; transform: scale(1); }
+
+    /* Golden Egg */
+    .egg-stage {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 130px;
+      height: 158px;
+      z-index: 5;
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .egg-stage.dropped { transform: translateX(-50%) scale(1); }
+    .egg-stage.wobble { animation: eggWobble 0.35s ease; }
+    @keyframes eggWobble {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(-50%) rotate(-11deg); }
+      65% { transform: translateX(-50%) rotate(11deg); }
+    }
+
+    .egg-top-part {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      transform-origin: center;
+    }
+    .egg-stage.hatched .egg-top-part {
+      transform: translate(42px, -85px) rotate(42deg);
+      opacity: 0;
+    }
+
+    /* Prithvi Hatching Pop-Up Character */
+    .prithvi-avatar {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(65px) scale(0.25);
+      width: 165px;
+      z-index: 7;
+      opacity: 0;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+      pointer-events: none;
+    }
+    .prithvi-avatar.popped {
+      transform: translateX(-50%) translateY(-18px) scale(1);
+      opacity: 1;
+    }
+
+    .hatch-badge {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: linear-gradient(135deg, #f6c453, #f97316);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: all 0.4s ease;
+      white-space: nowrap;
+      z-index: 12;
+    }
+    .hatch-badge.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    /* ================= STAGE 2: CANDLE BLOW + SWIPE CAKE CUT ================= */
+    .cake-box {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 60%, rgba(251, 113, 133, 0.14), rgba(9, 12, 22, 0.92) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin: 10px 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 24px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #slash-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Candles Row */
+    .candles-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: -8px;
+      z-index: 12;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .cake-box.sliced .candles-row { opacity: 0; transform: translateY(-20px); pointer-events: none; }
+
+    .candle {
+      width: 15px;
+      height: 48px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #fb7185 5px, #fb7185 10px);
+      border-radius: 5px 5px 0 0;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .flame {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 26px;
+      background: radial-gradient(circle at 50% 72%, #fff 14%, #fde047 48%, #f97316 88%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 22px #f97316, 0 0 40px #fde047;
+      animation: flicker 0.22s infinite alternate;
+      transition: all 0.25s ease;
+    }
+    .candle.out .flame { opacity: 0; transform: translateX(-50%) scale(0); }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(0.94) rotate(-3deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+    }
+
+    .smoke {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .candle.out .smoke { animation: smokeUp 0.9s ease-out forwards; }
+    @keyframes smokeUp {
+      0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(2.4); }
+    }
+
+    /* Two-Half Splittable Cake */
+    .cake-halves {
+      position: relative;
+      width: 240px;
+      height: 122px;
+      z-index: 8;
+    }
+    .cake-half {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .cake-left { clip-path: inset(0 50% 0 0); }
+    .cake-right { clip-path: inset(0 0 0 50%); }
+
+    .cake-box.sliced .cake-left { transform: translateX(-28px) rotate(-6deg); }
+    .cake-box.sliced .cake-right { transform: translateX(28px) rotate(6deg); }
+
+    .cake-plate {
+      width: 276px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #94a3b8, #f8fafc, #94a3b8);
+      margin-top: -3px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      z-index: 6;
+    }
+
+    /* Rising Cut Slice Piece */
+    .cake-slice-pop {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      font-size: 3.1rem;
+      z-index: 15;
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 8px 18px rgba(246, 196, 83, 0.5));
+    }
+    .cake-box.sliced .cake-slice-pop {
+      transform: translateX(-50%) scale(1) translateY(-10px);
+      opacity: 1;
+    }
+
+    /* Swipe Knife Guide */
+    .swipe-guide {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 250px;
+      height: 4px;
+      border-top: 3px dashed rgba(246, 196, 83, 0.85);
+      z-index: 18;
+      display: none;
+      pointer-events: none;
+    }
+    .swipe-guide.show { display: block; }
+    .swipe-knife {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      font-size: 1.7rem;
+      animation: knifeSlide 1.35s ease-in-out infinite;
+    }
+    @keyframes knifeSlide {
+      0% { left: 0%; opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { left: 86%; opacity: 0.3; }
+    }
+
+    .mic-meter {
+      width: 200px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin: 0 auto 12px;
+      display: none;
+    }
+    .mic-meter.show { display: block; }
+    .mic-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #f6c453, #fb7185);
+      transition: width 0.05s linear;
+    }
+
+    /* ================= STAGE 3: SHORT PARTY SIGNATURE ================= */
+    .contract-paper {
+      width: min(440px, 100%);
+      background: #faf6ee;
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: left;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      border: 2px solid #e7dcc4;
+    }
+    .contract-head {
+      text-align: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .contract-head h2 { font-size: 1.25rem; color: #0f172a; margin-bottom: 2px; }
+    .contract-head small { color: #64748b; font-weight: 700; font-size: 0.72rem; letter-spacing: 1.2px; }
+
+    .contract-rules {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .sig-box {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+    .sig-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    #sig-canvas {
+      width: 100%;
+      height: 105px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 8px;
+    }
+
+    /* ================= STAGE 4: DIL SE FINAL WISH ================= */
+    .final-card {
+      width: min(520px, 100%);
+      background: linear-gradient(165deg, rgba(28, 22, 14, 0.92), rgba(10, 12, 20, 0.96));
+      border: 1px solid rgba(246, 196, 83, 0.42);
+      border-radius: 28px;
+      padding: clamp(30px, 6vw, 48px) clamp(22px, 5vw, 36px);
+      text-align: center;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78), 0 0 60px rgba(246, 196, 83, 0.14);
+    }
+
+    .final-wish {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+      line-height: 1.42;
+      color: #faf6ee;
+      font-weight: 600;
+      margin: 14px 0 20px;
+    }
+    .final-wish em { color: var(--gold); font-style: italic; }
+
+    .final-from {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">PRITHVI <span>03.12</span></div>
+    <div class="dots" id="progress-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <button class="sound-btn" id="btn-sound">🔊 Sound</button>
+  </header>
+
+  <!-- ================= STAGE 1: DOWNLOAD -> MURGI -> ANDA -> PRITHVI ================= -->
+  <section class="stage active" id="stage-1">
+    <div class="card">
+      <div class="pill">03 DECEMBER • SPECIAL DELIVERY</div>
+
+      <!-- PART 1A: FAKE DOWNLOAD -->
+      <div id="part-dl">
+        <h1>Prithvi.exe Download Kar 📥</h1>
+        <p class="hint">Naya birthday update aaya hai bhai.</p>
+
+        <div class="dl-bar-wrap"><div class="dl-fill" id="dl-fill"></div></div>
+        <div class="dl-status" id="dl-status">Ready to download...</div>
+
+        <button class="btn btn-gold" id="btn-start-dl">Download Prithvi ⬇️</button>
+      </div>
+
+      <!-- PART 1B: MURGI LAYS EGG & PRITHVI HATCHES -->
+      <div id="part-hatch" style="display:none;">
+        <h2 id="hatch-title">Server Crash! Desi Delivery Chalu 🐔</h2>
+        <p class="hint" id="hatch-sub">Neeche button dabakar murgi se anda dilwa!</p>
+
+        <div class="hatch-arena">
+          <div class="cluck-bubble" id="cluck-bubble">Kukdu-Kooo! 🐔</div>
+          <div class="hatch-badge" id="hatch-badge">🎉 PRITHVI UNLOCKED! 👑</div>
+
+          <!-- Animated Cute Murgi SVG -->
+          <div class="hen-wrap" id="hen-wrap">
+            <svg viewBox="0 0 180 155" width="100%">
+              <!-- Tail Feathers -->
+              <path d="M22 72 Q6 42 36 52 Q24 28 52 50" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+              <!-- Body -->
+              <ellipse cx="88" cy="92" rx="54" ry="42" fill="#fffbeb" stroke="#e2e8f0" stroke-width="3"/>
+              <!-- Wing -->
+              <path d="M58 84 Q92 66 116 94 Q92 114 58 98 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/>
+              <!-- Red Comb on Head -->
+              <path d="M114 34 Q118 16 128 28 Q136 14 144 30 Q154 24 148 40 Z" fill="#ef4444"/>
+              <!-- Head -->
+              <circle cx="132" cy="54" r="24" fill="#fffbeb" stroke="#e2e8f0" stroke-width="3"/>
+              <!-- Eye -->
+              <circle cx="139" cy="49" r="4.2" fill="#0f172a"/>
+              <circle cx="140.5" cy="47.5" r="1.4" fill="#fff"/>
+              <!-- Beak -->
+              <polygon points="154,52 172,58 154,64" fill="#f97316"/>
+              <!-- Wattle -->
+              <ellipse cx="152" cy="68" rx="4.5" ry="6.5" fill="#ef4444"/>
+              <!-- Feet -->
+              <path d="M74 132 L74 148 M66 148 L82 148 M104 132 L104 148 M96 148 L112 148" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Golden Egg (Tappable to Crack) -->
+          <div class="egg-stage" id="egg-stage">
+            <svg viewBox="0 0 140 170" width="100%" height="100%">
+              <defs>
+                <radialGradient id="eggGrad" cx="38%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fffbeb"/>
+                  <stop offset="50%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </radialGradient>
+              </defs>
+              <!-- Bottom Half of Egg -->
+              <path d="M22 92 C22 142 46 160 70 160 C94 160 118 142 118 92 L100 102 L82 88 L64 104 L44 88 Z" fill="url(#eggGrad)" stroke="#b45309" stroke-width="3"/>
+              <!-- Top Half of Egg (Flies open on hatch!) -->
+              <g class="egg-top-part">
+                <path d="M22 92 C22 36 46 12 70 12 C94 12 118 36 118 92 L100 102 L82 88 L64 104 L44 88 Z" fill="url(#eggGrad)" stroke="#b45309" stroke-width="3"/>
+                <!-- Gloss highlight -->
+                <ellipse cx="52" cy="48" rx="10" ry="18" transform="rotate(-18 52 48)" fill="rgba(255,255,255,0.45)"/>
+              </g>
+              <!-- Crack 1 -->
+              <path id="crack-1" d="M70 46 L62 66 L76 80 L66 96" fill="none" stroke="#451a03" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+              <!-- Crack 2 -->
+              <path id="crack-2" d="M44 88 L64 104 L82 88 L100 102 M76 80 L96 72" fill="none" stroke="#451a03" stroke-width="4" stroke-linecap="round" opacity="0"/>
+            </svg>
+          </div>
+
+          <!-- Cool Prithvi Avatar Popping Out of Egg! -->
+          <div class="prithvi-avatar" id="prithvi-avatar">
+            <svg viewBox="0 0 180 180" width="100%">
+              <!-- Golden Crown -->
+              <polygon points="56,42 64,14 82,30 90,8 98,30 116,14 124,42" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+              <!-- Cool Spiky Hair -->
+              <path d="M42 74 Q40 36 90 36 Q140 36 138 74 L132 58 L112 48 L90 56 L68 48 L48 58 Z" fill="#1e293b"/>
+              <!-- Face -->
+              <circle cx="90" cy="88" r="44" fill="#fde2c4" stroke="#d97706" stroke-width="3"/>
+              <!-- Cool Black Sunglasses -->
+              <rect x="52" y="72" width="32" height="20" rx="6" fill="#090d16" stroke="#facc15" stroke-width="2.5"/>
+              <rect x="96" y="72" width="32" height="20" rx="6" fill="#090d16" stroke="#facc15" stroke-width="2.5"/>
+              <line x1="84" y1="80" x2="96" y2="80" stroke="#facc15" stroke-width="3"/>
+              <!-- Lens shine -->
+              <line x1="58" y1="77" x2="66" y2="86" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="102" y1="77" x2="110" y2="86" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Big Smirk Smile -->
+              <path d="M72 106 Q90 122 109 105" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+              <!-- Nameplate -->
+              <rect x="36" y="138" width="108" height="28" rx="14" fill="#0f172a" stroke="#facc15" stroke-width="2.5"/>
+              <text x="90" y="157" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="800" font-family="sans-serif">PRITHVI</text>
+            </svg>
+          </div>
+
+          <!-- Straw Nest -->
+          <svg class="nest-svg" viewBox="0 0 220 70">
+            <ellipse cx="110" cy="40" rx="96" ry="22" fill="#78350f"/>
+            <path d="M18 38 Q110 74 202 38 Q190 64 110 66 Q30 64 18 38 Z" fill="#92400e"/>
+            <path d="M32 42 Q110 62 188 42" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="12 6"/>
+            <path d="M46 52 Q110 68 174 52" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="10 7"/>
+          </svg>
+        </div>
+
+        <button class="btn btn-gold" id="btn-lay-egg">Anda Dilwao 🐔🥚</button>
+        <button class="btn btn-gold" id="btn-to-cake" style="display:none;">Ab Cake Kaat Te Hain 🎂 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STAGE 2: CANDLE BLOW + SWIPE CAKE CUTTING ================= -->
+  <section class="stage" id="stage-2">
+    <div class="card">
+      <div class="pill" id="cake-pill">STEP 02 • CANDLES & CAKE</div>
+      <h2 id="cake-heading">Wish Maang & Candles Bujha 🕯️</h2>
+      <p class="hint" id="cake-sub">Mic par asli phoonk maar ya seedha candles par tap kar!</p>
+
+      <div class="cake-box" id="cake-box">
+        <canvas id="slash-canvas"></canvas>
+
+        <div class="cake-slice-pop">🍰</div>
+
+        <div class="swipe-guide" id="swipe-guide">
+          <div class="swipe-knife">🔪</div>
+        </div>
+
+        <!-- 3 Candles -->
+        <div class="candles-row" id="candles-row">
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        </div>
+
+        <!-- Two-Half Splittable Birthday Cake -->
+        <div class="cake-halves">
+          <div class="cake-half cake-left">
+            <svg viewBox="0 0 240 122" width="240" height="122">
+              <!-- Bottom Tier -->
+              <rect x="12" y="54" width="216" height="64" rx="14" fill="#7e22ce"/>
+              <path d="M12 66 Q32 82 52 66 Q72 82 92 66 Q112 82 132 66 Q152 82 172 66 Q192 82 212 66 L228 66 L228 54 L12 54 Z" fill="#f5d0fe"/>
+              <!-- Top Tier -->
+              <rect x="42" y="10" width="156" height="48" rx="12" fill="#f43f5e"/>
+              <path d="M42 22 Q62 36 82 22 Q102 36 122 22 Q142 36 162 22 Q182 36 198 22 L198 10 L42 10 Z" fill="#fff1f2"/>
+              <!-- Sprinkles -->
+              <circle cx="72" cy="40" r="3.5" fill="#facc15"/>
+              <circle cx="110" cy="42" r="3.5" fill="#38bdf8"/>
+              <circle cx="58" cy="92" r="4" fill="#facc15"/>
+              <circle cx="96" cy="96" r="4" fill="#4ade80"/>
+            </svg>
+          </div>
+          <div class="cake-half cake-right">
+            <svg viewBox="0 0 240 122" width="240" height="122">
+              <rect x="12" y="54" width="216" height="64" rx="14" fill="#7e22ce"/>
+              <path d="M12 66 Q32 82 52 66 Q72 82 92 66 Q112 82 132 66 Q152 82 172 66 Q192 82 212 66 L228 66 L228 54 L12 54 Z" fill="#f5d0fe"/>
+              <rect x="42" y="10" width="156" height="48" rx="12" fill="#f43f5e"/>
+              <path d="M42 22 Q62 36 82 22 Q102 36 122 22 Q142 36 162 22 Q182 36 198 22 L198 10 L42 10 Z" fill="#fff1f2"/>
+              <circle cx="145" cy="40" r="3.5" fill="#facc15"/>
+              <circle cx="174" cy="42" r="3.5" fill="#38bdf8"/>
+              <circle cx="148" cy="94" r="4" fill="#fb7185"/>
+              <circle cx="186" cy="90" r="4" fill="#facc15"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <div class="mic-meter" id="mic-meter"><div class="mic-fill" id="mic-fill"></div></div>
+
+      <div class="action-row">
+        <button class="btn btn-gold" id="btn-mic-blow">🎤 Mic Se Phoonk Maar</button>
+        <button class="btn btn-ghost" id="btn-cut-fallback" style="display:none;">🔪 Ya Yahan Tap Karke Kaat</button>
+        <button class="btn btn-gold" id="btn-to-sign" style="display:none;">Ab Party Ke Liye Sign Kar ✍️ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STAGE 3: PARTY SIGNATURE CONTRACT ================= -->
+  <section class="stage" id="stage-3">
+    <div class="contract-paper">
+      <div class="contract-head">
+        <h2>🍕 OFFICIAL PARTY CONTRACT</h2>
+        <small>03 DECEMBER • ZERO BAHANA ALLOWED</small>
+      </div>
+
+      <ul class="contract-rules">
+        <li>✅ Cake kat chuka hai, ab party dena compulsory hai.</li>
+        <li>❌ "UPI down hai" ya "Agle hafte pakka" cancel maana jayega.</li>
+        <li>👑 Birthday Boy: <span id="c-name">PRITHVI</span></li>
+      </ul>
+
+      <div class="sig-box">
+        <div class="sig-top">
+          <span>✍️ Yahan Apna Sign Kar, Prithvi:</span>
+          <button id="btn-clear-sig" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;">CLEAR</button>
+        </div>
+        <canvas id="sig-canvas" width="380" height="105"></canvas>
+      </div>
+
+      <button class="btn btn-gold" id="btn-to-final" style="width:100%;" disabled>
+        Pehle Upar Sign Kar Bhai ✍️
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= STAGE 4: FINAL DIL SE MESSAGE ================= -->
+  <section class="stage" id="stage-4">
+    <div class="final-card">
+      <div class="pill">03 DECEMBER • DIL SE</div>
+      <p class="final-wish" id="final-wish"></p>
+      <div class="final-from" id="final-from"></div>
+
+      <div class="action-row">
+        <button class="btn btn-gold" id="btn-dl-proof">🧾 Signed Party Proof Download</button>
+        <button class="btn btn-ghost" id="btn-replay">🔄 Phir Se Dekh</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 👇 SIRF YAHAN APNA NAAM BADAL LENA (BAAKI SAB 100% READY HAI) 👇
+    // =========================================================================
+    const CONFIG = {
+      friendName: "Prithvi",
+      yourName: "Harsh", // <-- Yahan apna asli naam likh de!
+      finalWishHTML:
+        `Happy Birthday, <em>Prithvi</em> ✨<br/><br/>Hamesha khush rehna, aur jo bhi tum zindagi mein chahte ho, <em>wo sab tumhe mile god bless u❣️.</em>`
+    };
+    // =========================================================================
+
+    document.getElementById('c-name').textContent = CONFIG.friendName.toUpperCase();
+    document.getElementById('final-wish').innerHTML = CONFIG.finalWishHTML;
+    document.getElementById('final-from').textContent = `— ${CONFIG.yourName}`;
+
+    let currentStage = 1;
+    let savedSigURL = null;
+
+    // ==========================================
+    // 1. SAFE SYNTH AUDIO ENGINE
+    // ==========================================
+    let actx = null;
+    let muted = false;
+    let melodyTimer = null;
+
+    function unlockAudio() {
+      try {
+        if (!actx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) actx = new AC();
+        }
+        if (actx && actx.state === 'suspended') actx.resume();
+      } catch (e) {}
+    }
+
+    function tone(f1, f2, dur, type = 'triangle', vol = 0.1) {
+      if (muted) return;
+      try {
+        unlockAudio();
+        if (!actx) return;
+        const now = actx.currentTime;
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f1, now);
+        o.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(now); o.stop(now + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function playCluck() {
+      tone(520, 880, 0.09, 'sawtooth', 0.07);
+      setTimeout(() => tone(620, 340, 0.12, 'sawtooth', 0.08), 110);
+      setTimeout(() => tone(240, 120, 0.14, 'sine', 0.12), 260);
+    }
+
+    function playCrack() { tone(420, 95, 0.09, 'square', 0.09); }
+    function playSlice() { tone(950, 220, 0.18, 'sawtooth', 0.09); }
+    function playPop()   { tone(320, 740, 0.15, 'triangle', 0.12); }
+
+    const hbd = [
+      [392, .24], [392, .12], [440, .36], [392, .36], [523.25, .36], [493.88, .68],
+      [392, .24], [392, .12], [440, .36], [392, .36], [587.33, .36], [523.25, .68],
+      [392, .24], [392, .12], [783.99, .36], [659.25, .36], [523.25, .36], [493.88, .36], [440, .58],
+      [698.46, .24], [698.46, .12], [659.25, .36], [523.25, .36], [587.33, .36], [523.25, .75]
+    ];
+    function playBirthdayTune() {
+      if (muted) return;
+      try {
+        unlockAudio();
+        if (!actx) return;
+        let t = actx.currentTime + 0.06;
+        hbd.forEach(([f, d]) => {
+          const o = actx.createOscillator();
+          const g = actx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.09, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + d);
+          o.connect(g); g.connect(actx.destination);
+          o.start(t); o.stop(t + d + 0.03);
+          t += d + 0.035;
+        });
+        clearTimeout(melodyTimer);
+        melodyTimer = setTimeout(() => { if (currentStage === 2) playBirthdayTune(); }, (t - actx.currentTime) * 1000 + 800);
+      } catch (e) {}
+    }
+
+    function playWarmChord() {
+      if (muted) return;
+      try {
+        unlockAudio();
+        if (!actx) return;
+        const now = actx.currentTime;
+        [261.63, 329.63, 392.00, 493.88, 587.33].forEach((f, i) => {
+          const o = actx.createOscillator();
+          const g = actx.createGain();
+          o.type = i === 0 ? 'sine' : 'triangle';
+          o.frequency.setValueAtTime(f, now + i * 0.09);
+          g.gain.setValueAtTime(0.001, now + i * 0.09);
+          g.gain.linearRampToValueAtTime(0.055, now + i * 0.09 + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0006, now + 4.4);
+          o.connect(g); g.connect(actx.destination);
+          o.start(now + i * 0.09); o.stop(now + 4.5);
+        });
+      } catch (e) {}
+    }
+
+    document.getElementById('btn-sound').addEventListener('click', e => {
+      muted = !muted;
+      e.target.textContent = muted ? '🔇 Muted' : '🔊 Sound';
+      if (muted) clearTimeout(melodyTimer);
+    });
+
+    // ==========================================
+    // 2. CONFETTI ENGINE
+    // ==========================================
+    const cCanvas = document.getElementById('confetti-canvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confetti = [], cLoop = false;
+    const cPalette = ['#f6c453', '#fb7185', '#38bdf8', '#a855f7', '#4ade80', '#ffffff'];
+
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function fireConfetti(count = 100) {
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * cCanvas.width,
+          y: -15 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 6,
+          vy: Math.random() * 4.8 + 2.4,
+          w: Math.random() * 8 + 5,
+          h: Math.random() * 5 + 4,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.22,
+          col: cPalette[Math.floor(Math.random() * cPalette.length)]
+        });
+      }
+      if (!cLoop) { cLoop = true; tickConfetti(); }
+    }
+
+    function tickConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const p = confetti[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.rot += p.vr;
+        if (p.y > cCanvas.height + 24) { confetti.splice(i, 1); continue; }
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.col;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      }
+      if (confetti.length > 0) requestAnimationFrame(tickConfetti);
+      else cLoop = false;
+    }
+
+    // ==========================================
+    // 3. STAGE SWITCHER
+    // ==========================================
+    function goStage(num) {
+      currentStage = num;
+      clearTimeout(melodyTimer);
+      stopMic();
+
+      document.querySelectorAll('.stage').forEach((s, idx) => {
+        s.classList.toggle('active', idx + 1 === num);
+      });
+      document.querySelectorAll('#progress-dots .dot').forEach((d, idx) => {
+        d.classList.toggle('done', idx + 1 < num);
+        d.classList.toggle('active', idx + 1 === num);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (num === 2) setupSlashCanvas();
+      if (num === 4) {
+        playWarmChord();
+        fireConfetti(80);
+      }
+    }
+
+    // ==========================================
+    // 4. STAGE 1: FAKE DOWNLOAD -> MURGI -> ANDA HATCH
+    // ==========================================
+    const dlFill = document.getElementById('dl-fill');
+    const dlStatus = document.getElementById('dl-status');
+    const btnStartDl = document.getElementById('btn-start-dl');
+
+    btnStartDl.addEventListener('click', () => {
+      unlockAudio();
+      btnStartDl.disabled = true;
+      btnStartDl.textContent = 'Downloading...';
+      let pct = 0;
+
+      const timer = setInterval(() => {
+        pct += pct < 75 ? 9 : pct < 96 ? 4 : 1;
+        if (pct >= 99) {
+          pct = 99;
+          clearInterval(timer);
+          dlFill.style.width = '99%';
+          dlFill.classList.add('err');
+          dlStatus.style.color = '#fb7185';
+          dlStatus.textContent = '❌ Error: Itna bada legend download nahi hoga! Desi Delivery On 🐔';
+          tone(170, 90, 0.25, 'sawtooth', 0.1);
+
+          setTimeout(() => {
+            document.getElementById('part-dl').style.display = 'none';
+            document.getElementById('part-hatch').style.display = 'block';
+          }, 1400);
+          return;
+        }
+        dlFill.style.width = pct + '%';
+        dlStatus.textContent = `Downloading Prithvi.exe... ${pct}%`;
+        tone(300 + pct * 4, 340 + pct * 4, 0.04, 'sine', 0.03);
+      }, 95);
+    });
+
+    // Murgi Lays Egg
+    const henWrap = document.getElementById('hen-wrap');
+    const cluckBubble = document.getElementById('cluck-bubble');
+    const eggStage = document.getElementById('egg-stage');
+    const btnLayEgg = document.getElementById('btn-lay-egg');
+    let eggDropped = false;
+    let eggCracks = 0;
+
+    btnLayEgg.addEventListener('click', () => {
+      unlockAudio();
+      btnLayEgg.style.display = 'none';
+      henWrap.classList.add('laying');
+      cluckBubble.classList.add('show');
+      playCluck();
+
+      setTimeout(() => {
+        eggStage.classList.add('dropped');
+        henWrap.classList.remove('laying');
+        henWrap.classList.add('walk-away');
+        cluckBubble.classList.remove('show');
+        eggDropped = true;
+
+        document.getElementById('hatch-title').textContent = 'Anda Aa Gaya! Tod Isse 🥚';
+        document.getElementById('hatch-sub').textContent = 'Ande par 3 baar tap kar — dekhein andar kaun hai!';
+      }, 900);
+    });
+
+    // Tap Egg 3 Times to Hatch Prithvi
+    eggStage.addEventListener('click', () => {
+      if (!eggDropped || eggCracks >= 3) return;
+      eggCracks++;
+      eggStage.classList.remove('wobble');
+      void eggStage.offsetWidth;
+      eggStage.classList.add('wobble');
+
+      if (eggCracks === 1) {
+        playCrack();
+        document.getElementById('crack-1').setAttribute('opacity', '1');
+        document.getElementById('hatch-sub').textContent = 'Arre hil raha hai! 2 baar aur tap kar 👀';
+      } else if (eggCracks === 2) {
+        playCrack();
+        document.getElementById('crack-2').setAttribute('opacity', '1');
+        document.getElementById('hatch-sub').textContent = 'Bas tootne wala hai — 1 last tap! 🔥';
+      } else if (eggCracks === 3) {
+        playPop();
+        eggStage.classList.add('hatched');
+        document.getElementById('prithvi-avatar').classList.add('popped');
+        document.getElementById('hatch-badge').classList.add('show');
+        document.getElementById('hatch-title').textContent = `Swagat Karo ${CONFIG.friendName} Ka! 👑`;
+        document.getElementById('hatch-sub').textContent = 'Seedha ande se fresh nikal kar aaya hai legend 😂';
+        document.getElementById('btn-to-cake').style.display = 'inline-flex';
+        fireConfetti(110);
+      }
+    });
+
+    document.getElementById('btn-to-cake').addEventListener('click', () => {
+      playPop();
+      goStage(2);
+    });
+
+    // ==========================================
+    // 5. STAGE 2: CANDLE BLOW + SWIPE CAKE CUT
+    // ==========================================
+    let candlesLeft = 3;
+    let readyToCut = false;
+    let cakeSliced = false;
+    let micStream = null, micRAF = null;
+
+    function extinguishCandle(el) {
+      if (!el || el.classList.contains('out')) return;
+      el.classList.add('out');
+      candlesLeft--;
+      tone(520 + (3 - candlesLeft) * 140, 880, 0.14, 'triangle', 0.09);
+
+      if (candlesLeft === 0 && !readyToCut) {
+        readyToCut = true;
+        stopMic();
+        fireConfetti(70);
+        playBirthdayTune();
+
+        document.getElementById('btn-mic-blow').style.display = 'none';
+        document.getElementById('cake-heading').textContent = 'Ab Cake Kaat! 🔪🎂';
+        document.getElementById('cake-sub').textContent = 'Cake ke upar ungli / mouse ghumakar (swipe) kaat de!';
+        document.getElementById('swipe-guide').classList.add('show');
+        document.getElementById('btn-cut-fallback').style.display = 'inline-flex';
+      }
+    }
+
+    document.querySelectorAll('.candle').forEach(c => {
+      c.addEventListener('click', e => {
+        e.stopPropagation();
+        unlockAudio();
+        extinguishCandle(c);
+      });
+    });
+
+    function stopMic() {
+      cancelAnimationFrame(micRAF);
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      document.getElementById('mic-meter').classList.remove('show');
+    }
+
+    document.getElementById('btn-mic-blow').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-mic-blow');
+      try {
+        unlockAudio();
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const src = actx.createMediaStreamSource(micStream);
+        const analyser = actx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const buf = new Uint8Array(analyser.frequencyBinCount);
+
+        btn.textContent = '💨 Ab Mic Par Phoonk Maar!';
+        document.getElementById('mic-meter').classList.add('show');
+
+        let blowCount = 0, cool = 0;
+        function detectBlow() {
+          if (!micStream || candlesLeft <= 0) return;
+          analyser.getByteFrequencyData(buf);
+          let sum = 0;
+          for (let i = 0; i < buf.length; i++) sum += buf[i];
+          const avg = sum / buf.length;
+          document.getElementById('mic-fill').style.width = Math.min(100, (avg / 68) * 100) + '%';
+
+          if (cool > 0) cool--;
+          if (avg > 38 && cool === 0) {
+            blowCount++;
+            if (blowCount >= 5) {
+              const lit = document.querySelector('.candle:not(.out)');
+              if (lit) extinguishCandle(lit);
+              blowCount = 0;
+              cool = 20;
+            }
+          } else {
+            blowCount = Math.max(0, blowCount - 1);
+          }
+          micRAF = requestAnimationFrame(detectBlow);
+        }
+        detectBlow();
+      } catch (err) {
+        btn.textContent = '🕯️ Candles Par Tap Karke Bujha';
+      }
+    });
+
+    // Swipe-to-Cut Cake Trail
+    const cakeBox = document.getElementById('cake-box');
+    const slashCanvas = document.getElementById('slash-canvas');
+    const sCtx = slashCanvas.getContext('2d');
+    let swiping = false, swipeStart = null, trail = [];
+
+    function setupSlashCanvas() {
+      const r = cakeBox.getBoundingClientRect();
+      slashCanvas.width = Math.max(280, Math.floor(r.width));
+      slashCanvas.height = Math.max(240, Math.floor(r.height));
+    }
+
+    function triggerCakeCut() {
+      if (cakeSliced) return;
+      cakeSliced = true;
+      swiping = false;
+      playSlice();
+      cakeBox.classList.add('sliced');
+      document.getElementById('swipe-guide').classList.remove('show');
+      document.getElementById('btn-cut-fallback').style.display = 'none';
+      document.getElementById('cake-heading').textContent = `Happy Birthday ${CONFIG.friendName}! 🎉`;
+      document.getElementById('cake-sub').textContent = 'Cake kat gaya bhai — ab party se koi bachav nahi!';
+      document.getElementById('btn-to-sign').style.display = 'inline-flex';
+      fireConfetti(140);
+      setTimeout(() => sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height), 450);
+    }
+
+    function boxPoint(e) {
+      const r = cakeBox.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (slashCanvas.width / r.width),
+        y: (e.clientY - r.top) * (slashCanvas.height / r.height)
+      };
+    }
+
+    cakeBox.addEventListener('pointerdown', e => {
+      if (!readyToCut || cakeSliced) return;
+      swiping = true;
+      swipeStart = boxPoint(e);
+      trail = [swipeStart];
+      try { cakeBox.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    cakeBox.addEventListener('pointermove', e => {
+      if (!swiping || !readyToCut || cakeSliced) return;
+      const pt = boxPoint(e);
+      trail.push(pt);
+      if (trail.length > 16) trail.shift();
+
+      sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
+      sCtx.strokeStyle = '#f6c453';
+      sCtx.shadowColor = '#f6c453';
+      sCtx.shadowBlur = 14;
+      sCtx.lineWidth = 5;
+      sCtx.lineCap = 'round';
+      sCtx.beginPath();
+      trail.forEach((p, idx) => idx === 0 ? sCtx.moveTo(p.x, p.y) : sCtx.lineTo(p.x, p.y));
+      sCtx.stroke();
+
+      if (Math.hypot(pt.x - swipeStart.x, pt.y - swipeStart.y) >= 48) {
+        triggerCakeCut();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (swiping && !cakeSliced) {
+        swiping = false;
+        sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
+      }
+    });
+
+    document.getElementById('btn-cut-fallback').addEventListener('click', triggerCakeCut);
+    document.getElementById('btn-to-sign').addEventListener('click', () => {
+      playPop();
+      goStage(3);
+    });
+
+    // ==========================================
+    // 6. STAGE 3: PARTY SIGNATURE PAD
+    // ==========================================
+    const sigCanvas = document.getElementById('sig-canvas');
+    const sigCtx = sigCanvas.getContext('2d');
+    const btnToFinal = document.getElementById('btn-to-final');
+    let signing = false, sigDots = 0;
+
+    function sigPos(e) {
+      const r = sigCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (sigCanvas.width / r.width),
+        y: (e.clientY - r.top) * (sigCanvas.height / r.height)
+      };
+    }
+
+    function enableNext() {
+      btnToFinal.disabled = false;
+      btnToFinal.textContent = 'Sign Done ✓ — Final Message Dekh →';
+    }
+
+    sigCanvas.addEventListener('pointerdown', e => {
+      unlockAudio();
+      signing = true;
+      try { sigCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      const p = sigPos(e);
+      sigCtx.strokeStyle = '#1e3a8a';
+      sigCtx.lineWidth = 3;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+      sigCtx.beginPath();
+      sigCtx.moveTo(p.x, p.y);
+      sigCtx.lineTo(p.x + 0.5, p.y + 0.5);
+      sigCtx.stroke();
+      sigDots++;
+      if (sigDots >= 2) enableNext();
+    });
+
+    sigCanvas.addEventListener('pointermove', e => {
+      if (!signing) return;
+      const p = sigPos(e);
+      sigCtx.lineTo(p.x, p.y);
+      sigCtx.stroke();
+      sigDots++;
+      if (sigDots >= 2) enableNext();
+    });
+
+    window.addEventListener('pointerup', () => { signing = false; });
+
+    document.getElementById('btn-clear-sig').addEventListener('click', () => {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      sigDots = 0;
+      btnToFinal.disabled = true;
+      btnToFinal.textContent = 'Pehle Upar Sign Kar Bhai ✍️';
+    });
+
+    btnToFinal.addEventListener('click', () => {
+      savedSigURL = sigCanvas.toDataURL('image/png');
+      goStage(4);
+    });
+
+    // ==========================================
+    // 7. STAGE 4: DOWNLOAD SIGNED PARTY PROOF PNG
+    // ==========================================
+    document.getElementById('btn-dl-proof').addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 900; c.height = 1080;
+      const g = c.getContext('2d');
+
+      g.fillStyle = '#faf6ee';
+      g.fillRect(0, 0, 900, 1080);
+      g.strokeStyle = '#0f172a'; g.lineWidth = 8; g.strokeRect(34, 34, 832, 1012);
+      g.strokeStyle = '#d97706'; g.lineWidth = 3; g.strokeRect(50, 50, 800, 980);
+
+      g.textAlign = 'center';
+      g.fillStyle = '#0f172a';
+      g.font = '800 42px sans-serif';
+      g.fillText('OFFICIAL PARTY CONTRACT', 450, 150);
+
+      g.fillStyle = '#dc2626';
+      g.font = '700 22px monospace';
+      g.fillText('03 DECEMBER • ZERO BAHANA ALLOWED', 450, 200);
+
+      g.fillStyle = '#1e293b';
+      g.font = '700 30px sans-serif';
+      g.fillText(`BIRTHDAY BOY: ${CONFIG.friendName.toUpperCase()} 🥚👑`, 450, 290);
+
+      g.font = '600 25px sans-serif';
+      g.fillText('✔ Ande Se Fresh Delivery Confirmed', 450, 380);
+      g.fillText('✔ Candles Bujhi & Cake Cut Ho Chuka Hai', 450, 435);
+      g.fillText('✔ 1 Grand Birthday Party Confirmed 🍕🎂', 450, 490);
+
+      g.fillStyle = '#0f172a';
+      g.font = 'italic 700 30px Georgia, serif';
+      g.fillText('"Hamesha khush rehna, aur jo bhi tum zindagi mein', 450, 610);
+      g.fillText('chahte ho, wo sab tumhe mile."', 450, 652);
+
+      g.fillStyle = '#64748b';
+      g.font = '700 20px monospace';
+      g.fillText("PRITHVI'S VERIFIED SIGNATURE:", 450, 745);
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.strokeRect(230, 765, 440, 130);
+
+      const save = () => {
+        g.fillStyle = '#b45309';
+        g.font = '700 22px monospace';
+        g.fillText(`FROM: ${CONFIG.yourName.toUpperCase()}`, 450, 965);
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = 'Prithvi_Party_Contract.png';
+        a.click();
+      };
+
+      if (savedSigURL) {
+        const img = new Image();
+        img.onload = () => { g.drawImage(img, 250, 775, 400, 110); save(); };
+        img.src = savedSigURL;
+      } else {
+        save();
+      }
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => location.reload());
+  </script>
+</body>
+</html>
